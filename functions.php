@@ -205,7 +205,7 @@ function myhero_breadcrumbs() {
 
 	echo '<nav class="breadcrumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'myhero' ) . '">';
 	echo '<a href="' . esc_url( home_url( '/' ) ) . '">' 
-		. esc_html( $home_title ) . '</a>' . esc_attr( $delimiter );
+		. esc_html( $home_title ) . '</a>' . esc_html( $delimiter );
 
 	if ( is_category() ) {
 		single_cat_title();
@@ -215,7 +215,7 @@ function myhero_breadcrumbs() {
 			$last_category = end( $category );
 			echo wp_kses_post( get_category_parents( $last_category->term_id, true, esc_html( $delimiter ) ) );
 		}
-		echo esc_html( $before ) . esc_html( get_the_title() ) . esc_html( $after );
+		echo $before . esc_html( get_the_title() ) . $after;
 	} elseif ( is_page() && ! is_front_page() ) {
 		global $post;
 		if ( $post->post_parent ) {
@@ -224,13 +224,13 @@ function myhero_breadcrumbs() {
 				echo '<a href="' . esc_url( get_permalink( $ancestor ) ) . '">' . esc_html( get_the_title( $ancestor ) ) . '</a>' . esc_html( $delimiter );
 			}
 		}
-		echo esc_html( $before ) . esc_html( get_the_title() ) . esc_html( $after );
+		echo $before . esc_html( get_the_title() ) . $after;
 	} elseif ( is_archive() ) {
-		echo esc_html( $before ) . esc_html( get_the_archive_title() ) . esc_html( $after );
+		echo $before . esc_html( get_the_archive_title() ) . $after;
 	} elseif ( is_search() ) {
-		echo esc_html( $before ) . sprintf( esc_html__( 'Search Results for: %s', 'myhero' ), get_search_query() ) . esc_html( $after );
+		echo $before . sprintf( esc_html__( 'Search Results for: %s', 'myhero' ), get_search_query() ) . $after;
 	} elseif ( is_404() ) {
-		echo esc_html( $before ) . esc_html__( 'Page Not Found', 'myhero' ) . esc_html( $after );
+		echo $before . esc_html__( 'Page Not Found', 'myhero' ) . $after;
 	}
 
 	echo '</nav>';
