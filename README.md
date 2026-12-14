@@ -7,7 +7,7 @@ Requires PHP: 7.4
 
 Requires CP:  1.4
 
-Version:      1.0.1
+Version:      1.0.2
 
 Author:       Tradesouthwest
 
