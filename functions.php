@@ -252,7 +252,7 @@ function myhero_get_hero_mods() {
 		'btn_sec_text'   => get_theme_mod( 'hero_btn_secondary_text', esc_html__( 'Learn More', 'myhero' ) ),
 		'btn_sec_url'    => get_theme_mod( 'hero_btn_secondary_url', '#secondary-cta' ),
 		'bg_type'        => get_theme_mod( 'hero_bg_type', 'none' ),
-		'bg_image'       => get_theme_mod( 'hero_bg_image', '' ),
+		'bg_image'       => get_theme_mod( 'hero_bg_image', '/images/default-hero-image.jpg' ),
 		'bg_video'       => get_theme_mod( 'hero_bg_video', '' ),
 	);
 }

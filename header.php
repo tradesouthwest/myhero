@@ -5,7 +5,7 @@
  * Displays all of the head element and everything up until the "main" tag.
  *
  * @package solo
- * @since   1.0
+ * @since   1.0.2
  */
 
 ?><!DOCTYPE html>
@@ -30,31 +30,47 @@
         <?php esc_html_e( 'Skip to content', 'myhero' ); ?>
     </a>
 
-        <nav class="page-nav-wrapper" aria-label="Primary" style="">
-            <div id="page_nav" class="nav-wrapper">
-
-            <?php
-            wp_nav_menu(
-                array(
-                    'theme_location'  => 'primary-menu',
-                    'depth'          => 3,
-                    'container'     => 'div',
-                    'menu_class'   => 'page-nav',
-                    'fallback_cb' => 'wp_page_menu',
-                )
-            ); ?>
-                
+<header class="page-nav-wrapper">
+    <div id="page_nav" class="nav-wrapper">
+        <div class="myhero-nav-logo">
+            <div class="myhero-logo-container site-logo">
+                <a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="bookmark">
+                    <?php
+                    if ( function_exists( 'myhero_theme_custom_logo' ) ) {
+                        echo wp_kses_post( force_balance_tags( myhero_theme_custom_logo() ) );
+                    } else {
+                        bloginfo( 'name' );
+                    }
+                    ?>
+                </a>
             </div>
-                <div class="myhero-nav-logo">
-                    <div class="myhero-logo-container site-logo">
-                        <a href="<?php 
-			                echo esc_url( home_url( '/' ) ); ?>" 
-                            rel="bookmark"><?php 
-		        if ( function_exists( 'myhero_theme_custom_logo' ) ) {
-				    echo wp_kses_post( force_balance_tags( myhero_theme_custom_logo() ) ); } ?>
-			            </a>
-                    </div>
-                </div>
+        </div>
 
+        <button
+            type="button"
+            class="menu-toggle"
+            aria-controls="primary-menu-container"
+            aria-expanded="false"
+            aria-label="<?php esc_attr_e( 'Toggle navigation menu', 'myhero' ); ?>"
+        >
+            <span class="menu-toggle-bar"></span>
+            <span class="menu-toggle-bar"></span>
+            <span class="menu-toggle-bar"></span>
+        </button>
 
-        </nav> 
+        <?php
+        wp_nav_menu(
+            array(
+                'theme_location'  => 'primary-menu',
+                'depth'           => 3,
+                'container'       => 'nav',
+                'container_id'    => 'primary-menu-container',
+                'container_class' => 'primary-menu-container',
+                'container_aria_label' => esc_attr__( 'Primary Navigation', 'myhero' ),
+                'menu_class'      => 'page-nav',
+                'fallback_cb'     => 'wp_page_menu',
+            )
+        );
+        ?>
+    </div>
+</header>

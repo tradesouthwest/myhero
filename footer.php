@@ -5,7 +5,7 @@
  * Contains the closing of the #content div and all content after
  *
  * @package solo
- * @since   1.0.1
+ * @since   1.0.2
  */
 ?>
 
@@ -27,6 +27,33 @@
     </div>
     
 </footer>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var toggle = document.querySelector('.menu-toggle');
+  var menuContainer = document.getElementById('primary-menu-container');
+  if (!toggle || !menuContainer) return;
+
+  toggle.addEventListener('click', function () {
+    var expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    menuContainer.classList.toggle('is-open');
+  });
+
+  // Allow parent items with submenus to toggle cleanly on mobile taps
+  var parentLinks = menuContainer.querySelectorAll('.menu-item-has-children > a, .page_item_has_children > a');
+  parentLinks.forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      if (window.innerWidth < 801) {
+        var parentLi = link.parentElement;
+        if (!parentLi.classList.contains('submenu-open')) {
+          e.preventDefault();
+          parentLi.classList.add('submenu-open');
+        }
+      }
+    });
+  });
+});
+</script>
 <?php wp_footer(); ?>
 </body>
 </html>

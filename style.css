@@ -5,7 +5,7 @@ Author:       TradeSouthwest
 Author URI:   http://yourwebsite.com
 Contributors: otherPersonsName
 Description:  ClassicPress theme with full Above the Fold hero. Uses image or video as hero. Demo at https://themes/classicpress-themes.com/myhero 
-Version:      1.0.1
+Version:      1.0.2
 Requires PHP: 7.4
 Requires CP:  1.4
 Text Domain:  myhero
@@ -376,63 +376,195 @@ ul li{
 }
 
 /* ==========================================================================
-   Top Navigation
+   Top Navigation (Responsive & Mobile-Ready)
    ========================================================================== */
 
 .page-nav-wrapper {
-  position: sticky;       /* Tells the element to stick when it reaches its threshold */
-  top: 0;                 /* Tells it to stick at the very top of the viewport */
-  z-index: 1000;   
+  position: sticky;
+  top: 0;
+  z-index: 1000;
   width: 100%;
-  padding: 8px 0;
-  height: 100%;
-    background-color: #fafafa;
+  background-color: #fafafa;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .nav-wrapper {
   display: flex;
-  flex-direction: row;
-  justify-content: space-between; /* Pushes logo left, nav-links right */
-  align-items: center;            /* Vertically centers all elements */
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  position: relative;
+}
 
-  padding: 16px 20px;
+/* Logo Container (replaces old position: absolute rule) */
+.myhero-logo-container {
+  display: flex;
+  align-items: center;
+  position: relative;
+  top: -.825em;
+}
+
+.myhero-logo-container img {
+  max-height: 64px;
+  width: auto;
+  display: flex;
+}
+
+/* Hamburger Toggle Button (Visible on Mobile) */
+.menu-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  background: transparent;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.menu-toggle-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: #0f172a;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.menu-toggle[aria-expanded="true"] .menu-toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle[aria-expanded="true"] .menu-toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile Menu Drawer (Default < 801px) */
+.primary-menu-container {
+  display: none;
+  width: 100%;
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.primary-menu-container.is-open {
+  display: block;
 }
 
 .nav-wrapper ul {
-	display: flex;
-  justify-content: space-evenly;
-  align-items: center;
-  font-family: sans-serif;
-}
-
-.nav-wrapper ul li
-{
+  display: flex;
+  flex-direction: column;
   list-style: none;
-  padding: 4px;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.nav-wrapper ul li {
+  margin: 0;
+  padding: 0;
   position: relative;
-  transition: 0.5s;
-  display: block;
+  border-bottom: 1px solid #f1f5f9;
 }
 
-.nav-wrapper ul li ul
-{
+.nav-wrapper ul li:last-child {
+  border-bottom: none;
+}
+
+.nav-wrapper ul li a {
+  display: block;
+  padding: 10px 6px;
+  color: #0f172a;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.nav-wrapper ul li a:hover,
+.nav-wrapper ul li.current-menu-item > a {
+  color: #0f766e;
+  text-decoration: none;
+}
+
+/* Mobile Submenus (Indented cleanly) */
+.nav-wrapper ul li ul {
   display: none;
-  background: rgba( 250, 250, 250, .9);
-  
+  padding-left: 16px;
+  background: #f1f5f9;
+  border-radius: 4px;
+  margin-bottom: 6px;
 }
 
-.nav-wrapper ul li:hover ul
-{
+.nav-wrapper ul li.submenu-open > ul,
+.nav-wrapper ul li:focus-within > ul {
   display: block;
-  position: absolute;
-  margin-top: 0;
-  padding: 8px 2px;
-  box-shadow: 0px 20px 100px 0px rgba(0, 0, 0, 0.5);
-  width: 200px;
-  word-wrap: normal;
-  white-space: normal;
 }
 
+/* Desktop Layout (>= 801px) */
+@media screen and (min-width: 801px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .primary-menu-container {
+    display: block !important;
+    width: auto;
+    padding-top: 0;
+    margin-top: 0;
+    border-top: none;
+  }
+
+  .nav-wrapper ul {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .nav-wrapper ul li {
+    border-bottom: none;
+  }
+
+  .nav-wrapper ul li a {
+    padding: 6px 4px;
+  }
+
+  /* Desktop Dropdown Flyouts */
+  .nav-wrapper ul li ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 210px;
+    padding: 8px 0;
+    margin-bottom: 0;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+    z-index: 1001;
+  }
+
+  .nav-wrapper ul li:hover > ul,
+  .nav-wrapper ul li:focus-within > ul {
+    display: block;
+  }
+
+  .nav-wrapper ul li ul li a {
+    padding: 8px 14px;
+    font-size: 0.88rem;
+  }
+
+  .nav-wrapper ul li ul li a:hover {
+    background-color: #f8fafc;
+  }
+}
 
 
 /* ==========================================================================
@@ -710,12 +842,6 @@ display: inline-block;
   margin-bottom: 30px;
 }
 
-.myhero-logo-container {
-  display: flex;
-  position: absolute;
-  left: 75%;
-  top: 3px;
-}
 /* ==========================================================================
    Footer
    ========================================================================== */
